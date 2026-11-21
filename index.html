@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHIPWATCH — India's Semiconductor Intelligence</title>
+
+  <!-- Google Fonts: Inter, Instrument Serif & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    (function configureTailwind() {
+      const config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#000000',
+              midnight: '#0B1220',
+              deep: '#111C30',
+              steel: '#233B5D',
+              intel: '#3569A8',
+              electric: '#5798E5',
+              ice: '#A9C8EA',
+              silver: '#C7D2E0',
+              cloud: '#EDF2F8',
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              serif: ['Instrument Serif', 'Georgia', 'serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            }
+          }
+        }
+      };
+      if (typeof window.tailwind !== 'undefined') {
+        window.tailwind.config = config;
+      } else {
+        window.addEventListener('DOMContentLoaded', () => {
+          if (typeof window.tailwind !== 'undefined') {
+            window.tailwind.config = config;
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Chart.js for Institutional Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #000000;
+      --bg-midnight: #0B1220;
+      --bg-deep: #111C30;
+      --bg-steel: #233B5D;
+      --accent-intel: #3569A8;
+      --accent-electric: #5798E5;
+      --accent-ice: #A9C8EA;
+      --text-silver: #C7D2E0;
+      --text-cloud: #EDF2F8;
+      --border-subtle: rgba(199, 210, 224, 0.14);
+      --border-active: rgba(87, 152, 229, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000000;
+      color: #EDF2F8;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(rgba(35, 59, 93, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 59, 93, 0.11) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Resilient Midnight Intelligence Palette Classes */
+    .bg-obsidian { background-color: #000000 !important; }
+    .bg-midnight { background-color: #0B1220 !important; }
+    .bg-deep { background-color: #111C30 !important; }
+    .bg-steel { background-color: #233B5D !important; }
+    .bg-intel { background-color: #3569A8 !important; }
+    .bg-electric { background-color: #5798E5 !important; }
+    .text-obsidian { color: #000000 !important; }
+    .text-midnight { color: #0B1220 !important; }
+    .text-deep { color: #111C30 !important; }
+    .text-steel { color: #233B5D !important; }
+    .text-intel { color: #3569A8 !important; }
+    .text-electric { color: #5798E5 !important; }
+    .text-ice { color: #A9C8EA !important; }
+    .text-silver { color: #C7D2E0 !important; }
+    .text-cloud { color: #EDF2F8 !important; }
+    .border-electric { border-color: #5798E5 !important; }
+    .border-ice { border-color: #A9C8EA !important; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .font-sans { font-family: 'Inter', system-ui, sans-serif; }
+    .font-serif-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+
+    /* Outlined Display Typography matching editorial reference */
+    .hero-outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(237, 242, 248, 0.52);
+    }
+
+    /* Pill Buttons matching editorial reference */
+    .pill-btn-solid {
+      background-color: #EDF2F8;
+      color: #0B1220;
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transition: all 180ms ease;
+    }
+    .pill-btn-solid:hover {
+      background-color: #A9C8EA;
+      color: #000000;
+    }
+
+    .pill-btn-outline {
+      background-color: transparent;
+      color: #EDF2F8;
+      border: 1px solid rgba(199, 210, 224, 0.28);
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      transition: all 180ms ease;
+    }
+    .pill-btn-outline:hover {
+      border-color: #5798E5;
+      background-color: rgba(35, 59, 93, 0.35);
+      color: #A9C8EA;
+    }
+
+    /* Institutional Card Depth Hierarchy */
+    .panel-midnight {
+      background-color: #0B1220;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .panel-deep {
+      background-color: #111C30;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .panel-deep:hover {
+      border-color: rgba(87, 152, 229, 0.35);
+    }
+
+    .panel-steel {
+      background-color: #233B5D;
+      border: 1px solid rgba(169, 200, 234, 0.22);
+      border-radius: 8px;
+    }
+
+    /* Logo Lockup on Pure Black Backdrop */
+    .brand-logo-img {
+      background-color: #000000;
+      display: block;
+    }
+
+    /* Admin Terminal Input Styling */
+    .admin-input {
+      background-color: #000000;
+      border: 1px solid rgba(87, 152, 229, 0.4);
+      color: #EDF2F8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      width: 100%;
+    }
+
+    .admin-input:focus {
+      outline: none;
+      border-color: #A9C8EA;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #233B5D;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3569A8;
+    }
+
+    /* Tab & Navigation Active States */
+    .nav-btn {
+      color: #C7D2E0;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid transparent;
+      transition: all 160ms ease;
+    }
+    .nav-btn:hover {
+      color: #EDF2F8;
+    }
+    .nav-btn.active {
+      color: #5798E5;
+      border-bottom-color: #5798E5;
+    }
+
+    /* Silicon Atom (Si-14) Orbital Animations */
+    @keyframes orbit-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbit-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes nucleus-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .shell-k {
+      transform-origin: 200px 200px;
+      animation: orbit-cw 9s linear infinite;
+    }
+    .shell-l {
+      transform-origin: 200px 200px;
+      animation: orbit-ccw 16s linear infinite;
+    }
+    .shell-m {
+      transform-origin: 200px 200px;
+      animation: orbit-cw 24s linear infinite;
+    }
+    .si-nucleus {
+      transform-origin: 200px 200px;
+      animation: nucleus-pulse 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-cloud min-h-screen flex flex-col">
+
+  <!-- EDITORIAL TOP NAVIGATION BAR (SINGLE CLEAN HEADER) -->
+  <header class="bg-obsidian/95 backdrop-blur-md border-b border-white/10 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Exact Uploaded CHIPWATCH Logo Lockup -->
+      <a href="#top" onclick="switchPage('welcome')" class="flex items-center gap-3 bg-obsidian shrink-0">
+        <img
+          src="1794302539807.jpg"
+          alt="CHIPWATCH — India's Semiconductor Intelligence"
+          class="h-12 sm:h-14 w-auto object-contain brand-logo-img"
+        />
+      </a>
+
+      <!-- Centered Spaced Uppercase Monospace Navigation Links -->
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-[11px]" aria-label="Terminal Views">
+        <button onclick="switchPage('welcome')" data-page="welcome" class="nav-btn active py-1.5 cursor-pointer">
+          WELCOME
+        </button>
+        <button onclick="switchPage('reports')" data-page="reports" class="nav-btn py-1.5 cursor-pointer">
+          REPORTS &amp; BLOGS
+        </button>
+        <button onclick="switchPage('dashboard')" data-page="dashboard" class="nav-btn py-1.5 cursor-pointer">
+          INTELLIGENCE
+        </button>
+        <button onclick="switchPage('standings')" data-page="standings" class="nav-btn py-1.5 cursor-pointer">
+          STANDINGS
+        </button>
+        <button onclick="switchPage('valuechain')" data-page="valuechain" class="nav-btn py-1.5 cursor-pointer">
+          VALUE CHAIN
+        </button>
+        <button onclick="switchPage('fabs')" data-page="fabs" class="nav-btn py-1.5 cursor-pointer">
+          FAB MONITOR
+        </button>
+      </nav>
+
+      <!-- Right Pill Action Buttons (Report Snapshot + Passcode Admin Terminal) -->
+      <div class="flex items-center gap-2.5 text-[11px]">
+        <button onclick="exportTerminalBrief()" class="pill-btn-solid px-4 py-2 flex items-center gap-2 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span>BRIEFING</span>
+        </button>
+
+        <button id="btn-admin-open" onclick="AdminTerminal.open()" class="pill-btn-outline px-4 py-2 flex items-center gap-2 cursor-pointer">
+          <span id="admin-status-dot" class="w-1.5 h-1.5 rounded-full bg-electric"></span>
+          <span id="admin-btn-label">ADMIN TERMINAL ↗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main id="main-terminal" class="flex-1 w-full">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 0: WELCOME PAGE (SILICON ATOM + FEATURED BLOGS & REPORTS)        -->
+    <!-- ===================================================================== -->
+    <section id="page-welcome" class="space-y-12 pb-12">
+
+      <!-- ARCHITECTURAL EDITORIAL HERO WITH REVOLVING SILICON ATOM (Si-14) -->
+      <div id="top" class="bg-obsidian border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+            <!-- Left Editorial Column -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Status Pill Badge -->
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-midnight border border-white/15 text-[11px] font-mono tracking-widest text-silver uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-electric"></span>
+                <span>ELEMENT 14 // SILICON INTELLIGENCE &amp; RESEARCH</span>
+              </div>
+
+              <!-- Bold Stacked Solid + Outlined Display Headline -->
+              <div class="space-y-0 leading-[0.92] tracking-tight select-none">
+                <h1 class="text-5xl sm:text-7xl lg:text-[5.25rem] font-black text-cloud uppercase">
+                  CHIPWATCH
+                </h1>
+                <div class="text-5xl sm:text-7xl lg:text-[5.25rem] font-black hero-outline-text uppercase">
+                  INTELLIGENCE
+                </div>
+              </div>
+
+              <!-- Editorial Italic Serif Subtitle -->
+              <p class="font-serif-italic text-2xl sm:text-3xl text-ice tracking-wide">
+                on silicon physics, sovereign fabs &amp; deep-tech research
+              </p>
+
+              <!-- Concise Institutional Mission Paragraph -->
+              <p class="text-sm sm:text-base text-silver max-w-xl leading-relaxed">
+                Welcome to India’s semiconductor intelligence publication and terminal — publishing institutional research reports, deep-dive engineering blogs, and live telemetry on wafer fabrication, sub-2nm GAA nodes, and India Semiconductor Mission milestones.
+              </p>
+
+              <!-- Dual Pill CTA Row -->
+              <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+                <button onclick="switchPage('reports'); window.scrollTo({top: 0, behavior: 'smooth'})"
+                  class="pill-btn-solid px-5 py-3 flex items-center gap-2 cursor-pointer">
+                  <span>READ REPORTS &amp; BLOGS</span>
+                  <span>→</span>
+                </button>
+                <button onclick="switchPage('dashboard'); window.scrollTo({top: 0, behavior: 'smooth'})"
+                  class="pill-btn-outline px-5 py-3 flex items-center gap-2 cursor-pointer">
+                  <span>LAUNCH LIVE TERMINAL</span>
+                  <span>↗</span>
+                </button>
+              </div>
+
+              <!-- Bottom Metadata Footer Line -->
+              <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-6 text-[11px] font-mono tracking-wider text-silver uppercase">
+                <span>NEW DELHI • BENGALURU • DHOLERA</span>
+                <span class="text-ice" id="live-clock">UTC 00:00:00</span>
+              </div>
+            </div>
+
+            <!-- Right Specimen Frame Column: Animated Silicon Atom (Si-14) -->
+            <div class="lg:col-span-5 relative flex items-center justify-center py-4">
+              <!-- Subtle Decorative Lattice Lines behind frame -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 400 400" fill="none">
+                <line x1="15" y1="155" x2="75" y2="210" stroke="#5798E5" stroke-width="0.8"/>
+                <line x1="75" y1="210" x2="25" y2="265" stroke="#5798E5" stroke-width="0.8"/>
+                <circle cx="75" cy="210" r="2.5" fill="#A9C8EA"/>
+                <line x1="385" y1="185" x2="325" y2="230" stroke="#5798E5" stroke-width="0.8"/>
+                <line x1="325" y1="230" x2="380" y2="275" stroke="#5798E5" stroke-width="0.8"/>
+                <circle cx="325" cy="230" r="2.5" fill="#A9C8EA"/>
+              </svg>
+
+              <!-- Framed Silicon Atom Specimen Card -->
+              <div class="relative w-full max-w-sm bg-midnight border border-white/15 p-3">
+                <!-- Top-Right Technical Tag -->
+                <div class="absolute -top-3.5 right-4 z-10 bg-deep border border-electric/40 px-3 py-1 text-[10px] font-mono tracking-widest text-ice uppercase">
+                  1s² 2s² 2p⁶ 3s² 3p² // Z = 14
+                </div>
+
+                <!-- Animated Bohr / Quantum Shell Silicon Atom Canvas -->
+                <div class="relative aspect-square w-full bg-obsidian overflow-hidden border border-white/10 flex items-center justify-center">
+                  <svg viewBox="0 0 400 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Silicon Atom with 14 Revolving Electrons">
+                    <defs>
+                      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#5798E5" stop-opacity="0.45"/>
+                        <stop offset="60%" stop-color="#233B5D" stop-opacity="0.15"/>
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="nucleusSphere" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#EDF2F8"/>
+                        <stop offset="45%" stop-color="#5798E5"/>
+                        <stop offset="100%" stop-color="#233B5D"/>
+                      </radialGradient>
+                    </defs>
+
+                    <!-- Subtle Coordinate Crosshairs -->
+                    <line x1="200" y1="16" x2="200" y2="384" stroke="#233B5D" stroke-width="0.7" stroke-dasharray="3 4"/>
+                    <line x1="16" y1="200" x2="384" y2="200" stroke="#233B5D" stroke-width="0.7" stroke-dasharray="3 4"/>
+                    <circle cx="200" cy="200" r="145" fill="url(#coreGlow)"/>
+
+                    <!-- Orbital Rings (K, L, M Shells) -->
+                    <circle cx="200" cy="200" r="56" fill="none" stroke="#3569A8" stroke-width="1" stroke-opacity="0.7"/>
+                    <circle cx="200" cy="200" r="106" fill="none" stroke="#5798E5" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+                    <circle cx="200" cy="200" r="158" fill="none" stroke="#A9C8EA" stroke-width="1.15" stroke-opacity="0.65"/>
+
+                    <!-- Silicon Nucleus (14 Protons + 14 Neutrons) -->
+                    <g class="si-nucleus">
+                      <circle cx="200" cy="200" r="24" fill="url(#nucleusSphere)" stroke="#A9C8EA" stroke-width="1"/>
+                      <text x="200" y="198" text-anchor="middle" fill="#0B1220" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">Si</text>
+                      <text x="200" y="209" text-anchor="middle" fill="#0B1220" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">28.085</text>
+                    </g>
+
+                    <!-- K-Shell (n=1): 2 Core Electrons -->
+                    <g class="shell-k">
+                      <circle cx="200" cy="144" r="4" fill="#EDF2F8"/>
+                      <circle cx="200" cy="256" r="4" fill="#EDF2F8"/>
+                    </g>
+
+                    <!-- L-Shell (n=2): 8 Inner Electrons -->
+                    <g class="shell-l">
+                      <circle cx="200" cy="94" r="3.8" fill="#A9C8EA"/>
+                      <circle cx="275" cy="125" r="3.8" fill="#A9C8EA"/>
+                      <circle cx="306" cy="200" r="3.8" fill="#A9C8EA"/>
+                      <circle cx="275" cy="275" r="3.8" fill="#A9C8EA"/>
+                      <circle cx="200" cy="306" r="3.8" fill="#A9C8EA"/>
+                      <circle cx="125" cy="275" r="3.8" fill="#A9C8EA"/>
+                      <circle cx="94" cy="200" r="3.8" fill="#A9C8EA"/>
+                      <circle cx="125" cy="125" r="3.8" fill="#A9C8EA"/>
+                    </g>
+
+                    <!-- M-Shell (n=3): 4 Valence Electrons (Covalent Lattice Bonding) -->
+                    <g class="shell-m">
+                      <g transform="translate(200, 42)">
+                        <circle r="8" fill="#5798E5" fill-opacity="0.25"/>
+                        <circle r="4.8" fill="#5798E5" stroke="#EDF2F8" stroke-width="1.2"/>
+                      </g>
+                      <g transform="translate(358, 200)">
+                        <circle r="8" fill="#5798E5" fill-opacity="0.25"/>
+                        <circle r="4.8" fill="#5798E5" stroke="#EDF2F8" stroke-width="1.2"/>
+                      </g>
+                      <g transform="translate(200, 358)">
+                        <circle r="8" fill="#5798E5" fill-opacity="0.25"/>
+                        <circle r="4.8" fill="#5798E5" stroke="#EDF2F8" stroke-width="1.2"/>
+                      </g>
+                      <g transform="translate(42, 200)">
+                        <circle r="8" fill="#5798E5" fill-opacity="0.25"/>
+                        <circle r="4.8" fill="#5798E5" stroke="#EDF2F8" stroke-width="1.2"/>
+                      </g>
+                    </g>
+
+                    <!-- Telemetry Corner Readout -->
+                    <text x="16" y="24" fill="#C7D2E0" font-family="JetBrains Mono, monospace" font-size="9">BANDGAP: 1.12 eV (300K)</text>
+                    <text x="16" y="384" fill="#A9C8EA" font-family="JetBrains Mono, monospace" font-size="9">VALENCE: 4 COVALENT BONDS</text>
+                  </svg>
+                </div>
+
+                <!-- Bottom-Left Technical Caption Tag -->
+                <div class="absolute -bottom-3.5 left-4 z-10 bg-deep border border-white/20 px-3.5 py-1 text-[10px] font-mono tracking-widest text-cloud uppercase">
+                  FIG. 01 — SILICON ATOM (Si-14), VALENCE ORBITALS
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- WELCOME EDITORIAL SHOWCASE: FEATURED RESEARCH REPORTS & BLOGS -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
+          <div>
+            <div class="text-[11px] font-mono text-electric tracking-widest uppercase">PUBLICATIONS &amp; MONOGRAPHS</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-cloud mt-1">Featured Research Reports &amp; Technical Blogs</h2>
+          </div>
+          <button onclick="switchPage('reports'); window.scrollTo({top: 0, behavior: 'smooth'})"
+            class="pill-btn-outline px-4 py-2 text-xs cursor-pointer">
+            VIEW FULL ARCHIVE (6) →
+          </button>
+        </div>
+
+        <!-- Featured Publications Grid -->
+        <div id="welcome-featured-publications" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+        <!-- Quick Terminal Navigation Strip -->
+        <div class="panel-midnight p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="switchPage('reports')" class="panel-deep p-4 text-left cursor-pointer group">
+            <div class="text-[11px] font-mono text-electric">01 // ARCHIVE</div>
+            <div class="text-base font-semibold text-cloud mt-1 group-hover:text-ice">Reports &amp; Blogs</div>
+            <p class="text-xs text-silver mt-1">Long-form semiconductor monographs, policy papers &amp; fab analysis.</p>
+          </button>
+          <button onclick="switchPage('dashboard')" class="panel-deep p-4 text-left cursor-pointer group">
+            <div class="text-[11px] font-mono text-electric">02 // TELEMETRY</div>
+            <div class="text-base font-semibold text-cloud mt-1 group-hover:text-ice">Market Intelligence</div>
+            <p class="text-xs text-silver mt-1">Global billing trajectories, WFE CapEx &amp; India ISM metrics.</p>
+          </button>
+          <button onclick="switchPage('standings')" class="panel-deep p-4 text-left cursor-pointer group">
+            <div class="text-[11px] font-mono text-electric">03 // BENCHMARK</div>
+            <div class="text-base font-semibold text-cloud mt-1 group-hover:text-ice">Country Standings</div>
+            <p class="text-xs text-silver mt-1">Multi-nation capability index across 5 structural pillars.</p>
+          </button>
+          <button onclick="switchPage('fabs')" class="panel-deep p-4 text-left cursor-pointer group">
+            <div class="text-[11px] font-mono text-electric">04 // INFRASTRUCTURE</div>
+            <div class="text-base font-semibold text-cloud mt-1 group-hover:text-ice">Global Fab Monitor</div>
+            <p class="text-xs text-silver mt-1">Cleanroom wafer capacities (WSPM) from Dholera to Tainan.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 0.5: REPORTS & BLOGS LIBRARY                                     -->
+    <!-- ===================================================================== -->
+    <section id="page-reports" class="hidden max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
+      <div class="panel-midnight p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-mono text-electric tracking-widest uppercase">CHIPWATCH EDITORIAL DESK</div>
+            <h2 class="text-2xl font-bold text-cloud mt-1">Semiconductor Research Reports &amp; Technical Blogs</h2>
+            <p class="text-xs sm:text-sm text-silver mt-1">Select any report or blog article to read the full institutional briefing.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+            <button onclick="filterPublications('ALL')" data-pubfilter="ALL" class="pub-filter-btn px-3 py-1.5 rounded bg-intel text-cloud cursor-pointer">ALL (6)</button>
+            <button onclick="filterPublications('REPORT')" data-pubfilter="REPORT" class="pub-filter-btn px-3 py-1.5 rounded bg-deep text-silver hover:text-cloud cursor-pointer">REPORTS</button>
+            <button onclick="filterPublications('BLOG')" data-pubfilter="BLOG" class="pub-filter-btn px-3 py-1.5 rounded bg-deep text-silver hover:text-cloud cursor-pointer">BLOGS</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="publications-archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: MARKET INTELLIGENCE DASHBOARD                                 -->
+    <!-- ===================================================================== -->
+    <section id="page-dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
+      <!-- Executive KPI Ribbon -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="panel-deep p-5 space-y-1.5">
+          <div class="text-[11px] font-mono text-silver uppercase tracking-wider">Global Semi Revenue (2026E)</div>
+          <div class="text-3xl font-bold font-mono text-cloud">$<span id="kpi-global-rev">684.5</span>B</div>
+          <div class="text-xs font-mono text-ice">+14.2% YoY // AI &amp; HBM Driven</div>
+        </div>
+        <div class="panel-deep p-5 space-y-1.5">
+          <div class="text-[11px] font-mono text-silver uppercase tracking-wider">India Semi Market (2026E)</div>
+          <div class="text-3xl font-bold font-mono text-electric">$<span id="kpi-india-mkt">54.8</span>B</div>
+          <div class="text-xs font-mono text-ice">+16.4% CAGR // ISM Phase I–II</div>
+        </div>
+        <div class="panel-deep p-5 space-y-1.5">
+          <div class="text-[11px] font-mono text-silver uppercase tracking-wider">Wafer Fab Equipment Spend</div>
+          <div class="text-3xl font-bold font-mono text-cloud">$<span id="kpi-wfe-spend">114.6</span>B</div>
+          <div class="text-xs font-mono text-ice">EUV, GAA &amp; Hybrid Bonding</div>
+        </div>
+        <div class="panel-deep p-5 space-y-1.5">
+          <div class="text-[11px] font-mono text-silver uppercase tracking-wider">Sub-7nm Capacity Share</div>
+          <div class="text-3xl font-bold font-mono text-cloud"><span id="kpi-sub7-share">91.4</span>%</div>
+          <div class="text-xs font-mono text-ice">East Asia Concentration (HHI 5,410)</div>
+        </div>
+      </div>
+
+      <!-- Main Chart + Regional Wafer Capacity Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 panel-deep p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-cloud">Global Semiconductor Billing &amp; WFE CapEx Trajectory</h2>
+              <p class="text-xs text-silver">Quarterly revenue billings vs. wafer fab equipment capital expenditure</p>
+            </div>
+            <div class="flex gap-1.5 font-mono text-xs">
+              <button onclick="setChartHorizon('1Y')" data-horizon="1Y" class="horizon-btn px-2.5 py-1 rounded text-silver hover:text-cloud cursor-pointer">1Y</button>
+              <button onclick="setChartHorizon('3Y')" data-horizon="3Y" class="horizon-btn px-2.5 py-1 rounded bg-intel text-cloud cursor-pointer">3Y</button>
+              <button onclick="setChartHorizon('5Y')" data-horizon="5Y" class="horizon-btn px-2.5 py-1 rounded text-silver hover:text-cloud cursor-pointer">5Y</button>
+            </div>
+          </div>
+          <div class="relative w-full h-72">
+            <canvas id="marketTrajectoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 panel-deep p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3 text-xs">
+            <div>
+              <h3 class="text-base font-semibold text-cloud">Regional Wafer Capacity</h3>
+              <p class="text-xs text-silver">300mm equivalent global share</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono mb-1">
+                <span class="text-cloud">Taiwan</span>
+                <span class="text-ice">24.8%</span>
+              </div>
+              <div class="w-full h-2 bg-midnight rounded-full overflow-hidden">
+                <div class="h-full bg-electric rounded-full" style="width: 24.8%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono mb-1">
+                <span class="text-cloud">South Korea</span>
+                <span class="text-ice">21.4%</span>
+              </div>
+              <div class="w-full h-2 bg-midnight rounded-full overflow-hidden">
+                <div class="h-full bg-intel rounded-full" style="width: 21.4%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono mb-1">
+                <span class="text-cloud">Mainland China</span>
+                <span class="text-ice">20.6%</span>
+              </div>
+              <div class="w-full h-2 bg-midnight rounded-full overflow-hidden">
+                <div class="h-full bg-steel rounded-full" style="width: 20.6%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono mb-1">
+                <span class="text-cloud">Japan</span>
+                <span class="text-ice">13.5%</span>
+              </div>
+              <div class="w-full h-2 bg-midnight rounded-full overflow-hidden">
+                <div class="h-full bg-intel/80 rounded-full" style="width: 13.5%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono mb-1">
+                <span class="text-cloud">United States</span>
+                <span class="text-ice">11.2%</span>
+              </div>
+              <div class="w-full h-2 bg-midnight rounded-full overflow-hidden">
+                <div class="h-full bg-electric/75 rounded-full" style="width: 11.2%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono mb-1">
+                <span class="text-cloud">India (ISM Pipeline) &amp; RoW</span>
+                <span class="text-ice">8.5%</span>
+              </div>
+              <div class="w-full h-2 bg-midnight rounded-full overflow-hidden">
+                <div class="h-full bg-ice rounded-full" style="width: 8.5%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- India Semiconductor Mission Spotlight -->
+          <div class="panel-steel p-3.5 text-xs space-y-1.5">
+            <div class="flex items-center justify-between font-mono text-ice font-semibold">
+              <span>INDIA ISM TELEMETRY</span>
+              <span>DHOLERA • SANAND • MORIGAON</span>
+            </div>
+            <p class="text-cloud/90 leading-relaxed">
+              India's design workforce accounts for ~20% of global VLSI engineering talent, backed by 50% fiscal capex support for 28nm–65nm logic fabs and OSAT lines.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intelligence Briefings & Supply Chain Alerts -->
+      <div class="panel-midnight p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-semibold text-cloud">Strategic Fab &amp; Policy Intelligence Feed</h3>
+            <p class="text-xs text-silver">Curated institutional dispatches across India, East Asia, US &amp; EU</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+            <button onclick="filterIntelFeed('ALL')" data-feed="ALL" class="feed-btn px-2.5 py-1 rounded bg-intel text-cloud cursor-pointer">ALL</button>
+            <button onclick="filterIntelFeed('INDIA')" data-feed="INDIA" class="feed-btn px-2.5 py-1 rounded bg-deep text-silver hover:text-cloud cursor-pointer">INDIA ISM</button>
+            <button onclick="filterIntelFeed('FOUNDRY')" data-feed="FOUNDRY" class="feed-btn px-2.5 py-1 rounded bg-deep text-silver hover:text-cloud cursor-pointer">FOUNDRY</button>
+            <button onclick="filterIntelFeed('EQUIPMENT')" data-feed="EQUIPMENT" class="feed-btn px-2.5 py-1 rounded bg-deep text-silver hover:text-cloud cursor-pointer">EQUIPMENT</button>
+          </div>
+        </div>
+        <div id="intel-feed-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: COUNTRY STANDINGS & MULTI-COUNTRY COMPARISON ENGINE           -->
+    <!-- ===================================================================== -->
+    <section id="page-standings" class="hidden max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
+      <div class="panel-midnight p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-cloud">Global Semiconductor Capability Index (2026)</h2>
+            <p class="text-xs text-silver mt-0.5">Weighted composite across Fab Capacity, Equipment/EDA, Design IP, Packaging &amp; Talent</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono text-ice">
+            <span>SELECT 2–4 NATIONS BELOW TO COMPARE</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-white/15 text-silver font-mono text-xs uppercase">
+                <th class="py-3 px-3">Compare</th>
+                <th class="py-3 px-3">Rank</th>
+                <th class="py-3 px-3">Jurisdiction</th>
+                <th class="py-3 px-3 text-right">Fab Cap.</th>
+                <th class="py-3 px-3 text-right">Equip/EDA</th>
+                <th class="py-3 px-3 text-right">Design IP</th>
+                <th class="py-3 px-3 text-right">OSAT/Pkg</th>
+                <th class="py-3 px-3 text-right">Talent</th>
+                <th class="py-3 px-3 text-right">Composite</th>
+              </tr>
+            </thead>
+            <tbody id="standings-table-body" class="divide-y divide-white/10 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="panel-deep p-5">
+          <h3 class="text-base font-semibold text-cloud">Multi-Pillar Structural Radar</h3>
+          <p class="text-xs text-silver mb-4">Asymmetric strengths across selected semiconductor ecosystems</p>
+          <div class="relative w-full h-80">
+            <canvas id="countryRadarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-deep p-5">
+          <h3 class="text-base font-semibold text-cloud">Pillar-by-Pillar Score Benchmark</h3>
+          <p class="text-xs text-silver mb-4">Direct quantitative comparison (0–100 index scale)</p>
+          <div class="relative w-full h-80">
+            <canvas id="countryBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: SEMICONDUCTOR VALUE CHAIN & NODE EXPLORER                     -->
+    <!-- ===================================================================== -->
+    <section id="page-valuechain" class="hidden max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
+      <div class="panel-midnight p-5">
+        <h2 class="text-base font-semibold text-cloud">Semiconductor Value Chain Chokepoint &amp; HHI Explorer</h2>
+        <p class="text-xs text-silver mt-0.5 mb-4">Select any value-chain tier to inspect market concentration, dominant vendors, and India localization status</p>
+
+        <!-- 6-Tier Pipeline Selector -->
+        <div id="value-chain-tiers" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6"></div>
+
+        <!-- Active Tier Telemetry Panel -->
+        <div id="value-chain-detail" class="panel-deep p-5 grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Leading-Edge Logic Node Roadmap (2024 - 2028) -->
+      <div class="panel-midnight p-5">
+        <h3 class="text-base font-semibold text-cloud mb-1">Leading-Edge Foundry Process Node Roadmap (2024–2028)</h3>
+        <p class="text-xs text-silver mb-4">Transistor architecture evolution, power delivery &amp; high-volume manufacturing timelines</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
+            <thead>
+              <tr class="border-b border-white/15 text-silver text-xs uppercase">
+                <th class="py-3 px-3">Node Class</th>
+                <th class="py-3 px-3">Architecture</th>
+                <th class="py-3 px-3">TSMC</th>
+                <th class="py-3 px-3">Samsung Foundry</th>
+                <th class="py-3 px-3">Intel Foundry</th>
+                <th class="py-3 px-3">Key Bottleneck</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-cloud">
+              <tr>
+                <td class="py-3 px-3 text-ice font-semibold">3nm Class</td>
+                <td class="py-3 px-3">FinFET (Multi-patterning)</td>
+                <td class="py-3 px-3">N3B / N3E (HVM)</td>
+                <td class="py-3 px-3">SF3E (GAA Early)</td>
+                <td class="py-3 px-3">Intel 3 (HVM)</td>
+                <td class="py-3 px-3 text-silver">EUV Pellicles &amp; CoWoS-L</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-ice font-semibold">2nm Class</td>
+                <td class="py-3 px-3">GAA Nanosheet</td>
+                <td class="py-3 px-3">N2 (H2 2025/26)</td>
+                <td class="py-3 px-3">SF2 (2025/26)</td>
+                <td class="py-3 px-3">Intel 18A (BSPDN)</td>
+                <td class="py-3 px-3 text-silver">Atomic Layer Deposition</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-ice font-semibold">1.6nm / 1.4nm</td>
+                <td class="py-3 px-3">GAA + Backside Power</td>
+                <td class="py-3 px-3">A16 (H2 2026)</td>
+                <td class="py-3 px-3">SF1.4 (2027)</td>
+                <td class="py-3 px-3">Intel 14A (High-NA)</td>
+                <td class="py-3 px-3 text-silver">High-NA EUV (0.55 NA)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-ice font-semibold">28nm–65nm Specialty</td>
+                <td class="py-3 px-3">Planar / HV / BCD</td>
+                <td class="py-3 px-3">N28 / JASM Kumamoto</td>
+                <td class="py-3 px-3">28FDS</td>
+                <td class="py-3 px-3">UMC-Intel 12nm</td>
+                <td class="py-3 px-3 text-electric">Tata-PSMC Dholera (India)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: GLOBAL FAB & SUPPLY CHAIN MONITOR                             -->
+    <!-- ===================================================================== -->
+    <section id="page-fabs" class="hidden max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
+      <div class="panel-midnight p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-cloud">Global Fab &amp; OSAT Facility Monitor</h2>
+            <p class="text-xs text-silver mt-0.5">Click any facility row to inspect cleanroom telemetry, CapEx &amp; node specialization</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="fab-search-input" oninput="renderFabsTable()" type="text" placeholder="Search operator, city, node..."
+              class="bg-deep border border-white/15 rounded-lg px-3 py-1.5 text-xs text-cloud placeholder-silver/60 focus:outline-none focus:border-electric" />
+            <select id="fab-region-filter" onchange="renderFabsTable()"
+              class="bg-deep border border-white/15 rounded-lg px-3 py-1.5 text-xs text-cloud focus:outline-none focus:border-electric">
+              <option value="ALL">All Jurisdictions</option>
+              <option value="India">India (ISM)</option>
+              <option value="Taiwan">Taiwan</option>
+              <option value="South Korea">South Korea</option>
+              <option value="United States">United States</option>
+              <option value="Japan">Japan</option>
+              <option value="Europe">Europe</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-white/15 text-silver font-mono text-xs uppercase">
+                <th class="py-3 px-3">Facility ID</th>
+                <th class="py-3 px-3">Operator</th>
+                <th class="py-3 px-3">Location</th>
+                <th class="py-3 px-3">Process / Role</th>
+                <th class="py-3 px-3 text-right">Capacity (WSPM)</th>
+                <th class="py-3 px-3 text-right">CapEx ($B)</th>
+                <th class="py-3 px-3">Status</th>
+              </tr>
+            </thead>
+            <tbody id="fabs-table-body" class="divide-y divide-white/10 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SLIDE-OVER FAB TELEMETRY DRAWER -->
+  <div id="fab-drawer-backdrop" onclick="closeFabDrawer()" class="hidden fixed inset-0 bg-black/80 z-50 flex justify-end">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md bg-midnight border-l border-electric/40 h-full p-6 overflow-y-auto flex flex-col justify-between">
+      <div id="fab-drawer-content" class="space-y-4"></div>
+      <button onclick="closeFabDrawer()" class="w-full py-2.5 rounded-lg bg-intel hover:bg-electric text-cloud text-xs font-mono font-semibold cursor-pointer">
+        CLOSE TELEMETRY DRAWER
+      </button>
+    </div>
+  </div>
+
+  <!-- EDITORIAL READER MODAL FOR BLOGS & REPORTS -->
+  <div id="reader-modal-backdrop" onclick="closePublicationReader()" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-3xl bg-midnight border border-electric/40 rounded-xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="bg-obsidian px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <span id="reader-meta-tag" class="text-xs font-mono text-electric tracking-wider uppercase">REPORT // 2026</span>
+        <button onclick="closePublicationReader()" class="text-silver hover:text-cloud font-mono text-xs px-2.5 py-1 rounded bg-deep cursor-pointer">
+          [CLOSE READER]
+        </button>
+      </div>
+      <div id="reader-body-content" class="p-6 sm:p-8 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN EDITING TERMINAL MODAL (PASSCODE PROTECTED) -->
+  <div id="admin-modal-backdrop" onclick="AdminTerminal.close()" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-3xl bg-midnight border border-electric/50 rounded-xl overflow-hidden flex flex-col max-h-[90vh]">
+
+      <!-- Modal Header -->
+      <div class="bg-obsidian px-5 py-3.5 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2 font-mono">
+          <span class="w-2 h-2 rounded-full bg-electric"></span>
+          <h3 class="text-xs sm:text-sm font-bold text-cloud tracking-wider">CHIPWATCH // ADMIN EDITING TERMINAL</h3>
+        </div>
+        <button onclick="AdminTerminal.close()" class="text-silver hover:text-cloud font-mono text-xs px-2 py-1 rounded bg-deep cursor-pointer">
+          [CLOSE]
+        </button>
+      </div>
+
+      <!-- STEP 1: PASSCODE GATE -->
+      <div id="admin-lock-screen" class="p-8 flex flex-col items-center justify-center text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-deep border border-electric/40 flex items-center justify-center text-electric">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-base font-semibold text-cloud">Restricted Admin Access</h4>
+          <p class="text-xs text-silver mt-1">Enter your authorized CHIPWATCH operator access code to unlock live data editing.</p>
+          <p class="text-[11px] font-mono text-ice/80 mt-1">(Default Access Code: <span class="text-electric font-semibold">CW2026</span>)</p>
+        </div>
+        <form onsubmit="AdminTerminal.verifyPasscode(event)" class="w-full max-w-xs space-y-3">
+          <input id="admin-passcode-input" type="password" placeholder="ENTER ACCESS CODE"
+            class="admin-input text-center tracking-widest uppercase py-2.5 text-sm" autocomplete="off" />
+          <p id="admin-passcode-error" class="hidden text-xs font-mono text-electric">INVALID ACCESS CODE — ACCESS DENIED</p>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-intel hover:bg-electric text-cloud font-mono text-xs font-semibold tracking-wider cursor-pointer transition">
+            AUTHENTICATE TERMINAL
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: UNLOCKED ADMIN CONTROL CONSOLE -->
+      <div id="admin-console-screen" class="hidden flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Console Sub-Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div class="flex gap-1.5 font-mono text-xs">
+            <button onclick="AdminTerminal.switchTab('kpis')" data-admintab="kpis" class="admin-tab-btn px-3 py-1.5 rounded bg-intel text-cloud cursor-pointer">1. Market KPIs</button>
+            <button onclick="AdminTerminal.switchTab('countries')" data-admintab="countries" class="admin-tab-btn px-3 py-1.5 rounded bg-deep text-silver hover:text-cloud cursor-pointer">2. Country Scores</button>
+            <button onclick="AdminTerminal.switchTab('fabs')" data-admintab="fabs" class="admin-tab-btn px-3 py-1.5 rounded bg-deep text-silver hover:text-cloud cursor-pointer">3. Fab Capacities</button>
+          </div>
+          <button onclick="AdminTerminal.lock()" class="text-[11px] font-mono text-silver hover:text-electric cursor-pointer">
+            [LOCK SESSION]
+          </button>
+        </div>
+
+        <!-- Tab 1: KPI Editor -->
+        <div id="admin-panel-kpis" class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+          <div class="panel-deep p-3.5 space-y-1.5">
+            <label class="text-silver">GLOBAL SEMI REVENUE ($B)</label>
+            <input id="edit-kpi-globalRev" type="number" step="0.1" class="admin-input" />
+          </div>
+          <div class="panel-deep p-3.5 space-y-1.5">
+            <label class="text-silver">INDIA SEMICONDUCTOR MARKET ($B)</label>
+            <input id="edit-kpi-indiaMkt" type="number" step="0.1" class="admin-input" />
+          </div>
+          <div class="panel-deep p-3.5 space-y-1.5">
+            <label class="text-silver">WAFER FAB EQUIPMENT SPEND ($B)</label>
+            <input id="edit-kpi-wfeSpend" type="number" step="0.1" class="admin-input" />
+          </div>
+          <div class="panel-deep p-3.5 space-y-1.5">
+            <label class="text-silver">SUB-7NM CAPACITY SHARE (%)</label>
+            <input id="edit-kpi-sub7Share" type="number" step="0.1" class="admin-input" />
+          </div>
+        </div>
+
+        <!-- Tab 2: Country Scores Editor -->
+        <div id="admin-panel-countries" class="hidden overflow-x-auto">
+          <table class="w-full text-left font-mono text-xs">
+            <thead>
+              <tr class="text-silver border-b border-white/10">
+                <th class="py-2 px-2">Nation</th>
+                <th class="py-2 px-2">Fab</th>
+                <th class="py-2 px-2">Equip</th>
+                <th class="py-2 px-2">Design</th>
+                <th class="py-2 px-2">OSAT</th>
+                <th class="py-2 px-2">Talent</th>
+              </tr>
+            </thead>
+            <tbody id="admin-countries-tbody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+
+        <!-- Tab 3: Fab Capacities Editor -->
+        <div id="admin-panel-fabs" class="hidden overflow-x-auto">
+          <table class="w-full text-left font-mono text-xs">
+            <thead>
+              <tr class="text-silver border-b border-white/10">
+                <th class="py-2 px-2">Facility</th>
+                <th class="py-2 px-2">Node</th>
+                <th class="py-2 px-2">Capacity (WSPM)</th>
+                <th class="py-2 px-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-fabs-tbody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions (Shown when unlocked) -->
+      <div id="admin-console-footer" class="hidden bg-obsidian px-5 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="AdminTerminal.resetAll()" class="px-3 py-1.5 rounded bg-deep hover:bg-steel border border-white/15 text-silver font-mono text-xs cursor-pointer">
+          RESET TO BASELINE
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="AdminTerminal.close()" class="px-3 py-1.5 rounded bg-deep text-silver font-mono text-xs cursor-pointer">
+            CANCEL
+          </button>
+          <button onclick="AdminTerminal.saveAndPublish()" class="px-4 py-1.5 rounded bg-intel hover:bg-electric text-cloud font-mono text-xs font-semibold cursor-pointer">
+            SAVE &amp; PUBLISH CHANGES
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER (PURE BLACK BACKDROP) -->
+  <footer class="bg-obsidian border-t border-white/10 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-silver">
+      <div class="flex items-center gap-3">
+        <span class="text-cloud font-bold tracking-widest">CHIPWATCH</span>
+        <span class="text-white/20">|</span>
+        <span>INDIA'S SEMICONDUCTOR INTELLIGENCE</span>
+      </div>
+      <div>
+        <span>DESIGN SYSTEM: MIDNIGHT INTELLIGENCE // TERMINAL v2.5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC & PASSCODE-PROTECTED ADMIN TERMINAL                   -->
+  <!-- ======================================================================= -->
+  <script>
+    // 1. BASELINE INSTITUTIONAL DATASET
+    const BASELINE_STATE = {
+      kpis: {
+        globalRev: 684.5,
+        indiaMkt: 54.8,
+        wfeSpend: 114.6,
+        sub7Share: 91.4
+      },
+      countries: [
+        { id: 'TW', name: 'Taiwan', fab: 96, equip: 64, design: 84, osat: 94, talent: 88, selected: true, color: '#5798E5' },
+        { id: 'US', name: 'United States', fab: 72, equip: 96, design: 98, osat: 58, talent: 94, selected: true, color: '#A9C8EA' },
+        { id: 'KR', name: 'South Korea', fab: 92, equip: 68, design: 76, osat: 82, talent: 85, selected: true, color: '#3569A8' },
+        { id: 'IN', name: 'India', fab: 44, equip: 32, design: 86, osat: 56, talent: 92, selected: true, color: '#EDF2F8' },
+        { id: 'JP', name: 'Japan', fab: 74, equip: 92, design: 68, osat: 72, talent: 80, selected: false, color: '#7AA8E2' },
+        { id: 'CN', name: 'Mainland China', fab: 84, equip: 54, design: 78, osat: 88, talent: 86, selected: false, color: '#4A7BB8' },
+        { id: 'EU', name: 'European Union', fab: 64, equip: 94, design: 74, osat: 52, talent: 82, selected: false, color: '#8BB4E3' }
+      ],
+      fabs: [
+        { id: 'IND-ISM-01', operator: 'Tata Electronics / PSMC', location: 'Dholera, Gujarat', region: 'India', node: '28nm–65nm Logic', wspm: 50000, capex: 11.0, status: 'UNDER CONSTRUCTION', notes: 'India first 300mm commercial wafer fab under ISM Phase I.' },
+        { id: 'IND-ISM-02', operator: 'Tata Semiconductor Assembly', location: 'Morigaon, Assam', region: 'India', node: 'Wirebond / Flip-Chip OSAT', wspm: 48000, capex: 3.26, status: 'CONSTRUCTION', notes: 'High-volume automotive & mobile packaging hub.' },
+        { id: 'IND-ISM-03', operator: 'Micron Technology India', location: 'Sanand, Gujarat', region: 'India', node: 'DRAM / NAND ATMP', wspm: 65000, capex: 2.75, status: 'RAMPING', notes: 'First-wave memory assembly & test cleanroom facility.' },
+        { id: 'IND-ISM-04', operator: 'CG Power / Renesas / Stars', location: 'Sanand, Gujarat', region: 'India', node: 'QFN / BGA Specialty OSAT', wspm: 45000, capex: 0.91, status: 'CONSTRUCTION', notes: 'Industrial & power semiconductor packaging line.' },
+        { id: 'TW-TSMC-18', operator: 'TSMC Fab 18', location: 'Tainan, Taiwan', region: 'Taiwan', node: '3nm N3E / N3P', wspm: 140000, capex: 38.0, status: 'OPERATIONAL', notes: 'Primary global volume hub for 3nm FinFET AI & mobile silicon.' },
+        { id: 'TW-TSMC-20', operator: 'TSMC Fab 20', location: 'Hsinchu, Taiwan', region: 'Taiwan', node: '2nm N2 GAA', wspm: 90000, capex: 32.0, status: 'PILOT / RAMP', notes: 'Gate-All-Around nanosheet flagship foundry complex.' },
+        { id: 'KR-SEC-P3', operator: 'Samsung Pyeongtaek P3', location: 'Pyeongtaek, South Korea', region: 'South Korea', node: '3nm GAA / HBM3e', wspm: 150000, capex: 40.0, status: 'OPERATIONAL', notes: 'Integrated mega-fab combining EUV logic and high-bandwidth memory.' },
+        { id: 'US-TSMC-AZ', operator: 'TSMC Fab 21', location: 'Phoenix, Arizona', region: 'United States', node: '4nm / 3nm Logic', wspm: 60000, capex: 65.0, status: 'RAMPING', notes: 'CHIPS Act supported leading-edge US foundry campus.' },
+        { id: 'JP-JASM-01', operator: 'JASM (TSMC / Sony / Denso)', location: 'Kumamoto, Japan', region: 'Japan', node: '22nm / 12nm Specialty', wspm: 55000, capex: 8.6, status: 'OPERATIONAL', notes: 'Automotive CIS and microcontroller supply hub.' },
+        { id: 'EU-ESMC-01', operator: 'ESMC (TSMC / Bosch / NXP)', location: 'Dresden, Germany', region: 'Europe', node: '28nm / 16nm FinFET', wspm: 40000, capex: 11.0, status: 'CONSTRUCTION', notes: 'European Chips Act automotive foundry joint venture.' }
+      ]
+    };
+
+    // Deep-cloned mutable live state
+    let appState = JSON.parse(JSON.stringify(BASELINE_STATE));
+
+    const INTEL_FEED = [
+      { category: 'INDIA', date: '2026-11-18', tag: 'ISM PHASE II', title: 'Dholera 300mm Cleanroom Structural Milestone & Tooling Schedule', summary: 'Tata Electronics and PSMC finalize 28nm–55nm PDK enablement kits for domestic fabless startups under India DLI scheme.' },
+      { category: 'FOUNDRY', date: '2026-11-15', tag: '2NM GAA', title: 'Sub-2nm Nanosheet Yield Curves Cross Commercial Threshold', summary: 'Backside power delivery networks (BSPDN) demonstrate 18% iso-power frequency uplift for hyperscale AI accelerators.' },
+      { category: 'EQUIPMENT', date: '2026-11-12', tag: 'HIGH-NA EUV', title: '0.55 NA Lithography Insertion Targets 1.4nm Logic Layering', summary: 'Next-generation anamorphic optics reduce multi-patterning mask steps across critical metal pitch layers.' },
+      { category: 'INDIA', date: '2026-11-09', tag: 'OSAT / ATMP', title: 'Sanand & Morigaon Packaging Lines Qualify Automotive Grade-1 Substrates', summary: 'Domestic chemical & ultra-pure water supply corridors expand in Gujarat and Assam semiconductor clusters.' },
+      { category: 'FOUNDRY', date: '2026-11-04', tag: 'HBM4 / COWOS', title: '2.5D Interposer Capacity Doubles to Alleviate AI Package Bottlenecks', summary: 'CoWoS-L and hybrid copper bonding lines scale to 75,000 wafers per month across East Asian packaging hubs.' },
+      { category: 'EQUIPMENT', date: '2026-10-29', tag: 'METROLOGY', title: 'E-Beam & Optical Wafer Inspection Spend Outpaces Broad WFE', summary: '3D gate-all-around defectivity requirements drive 19% YoY growth in process control instrumentation.' }
+    ];
+
+    const VALUE_CHAIN_TIERS = [
+      { id: 'eda', name: '1. EDA & Core IP', hhi: 3420, share: 'US (78%), UK (12%), India R&D (20% Talent)', leaders: 'Synopsys, Cadence, Arm, Siemens EDA', bottleneck: '3nm/2nm GAA physical verification & AI-driven place-and-route licensing.', indiaRole: 'Major global R&D centers in Bengaluru, Noida & Hyderabad; DLI scheme subsidizing domestic IP.' },
+      { id: 'equip', name: '2. WFE & Lithography', hhi: 4180, share: 'NL (32%), US (36%), JP (26%)', leaders: 'ASML, Applied Materials, Lam Research, TEL, KLA', bottleneck: 'EUV / High-NA EUV scanner delivery lead times (18–24 months) & ALD precursors.', indiaRole: 'Applied Materials & Lam Research expanding engineering & supplier qualification in India.' },
+      { id: 'wafers', name: '3. Silicon Wafers & Chem', hhi: 2890, share: 'JP (52%), TW (18%), DE (14%)', leaders: 'Shin-Etsu, SUMCO, GlobalWafers, Siltronic, JSR', bottleneck: 'Ultra-pure EUV photoresists, electronic-grade HF, and 300mm EPI wafers.', indiaRole: 'Emerging domestic specialty chemical & industrial gas ecosystem supporting Dholera & Sanand.' },
+      { id: 'design', name: '4. Fabless IC Design', hhi: 2450, share: 'US (64%), TW (18%), CN (10%)', leaders: 'NVIDIA, Qualcomm, Broadcom, AMD, MediaTek', bottleneck: 'Advanced reticle mask costs ($15M+ per tape-out) and HBM allocation.', indiaRole: 'Global powerhouse for RTL verification, physical design & custom SoC architecture.' },
+      { id: 'foundry', name: '5. Wafer Fabrication', hhi: 5410, share: 'TW (61% Adv), KR (19%), US (10%)', leaders: 'TSMC, Samsung Foundry, Intel Foundry, UMC, GlobalFoundries', bottleneck: '91.4% of sub-7nm logic concentrated in East Asia; high cleanroom CapEx ($15B–$25B).', indiaRole: 'Tata-PSMC Dholera 300mm fab targeting 28nm–65nm automotive, power & display ICs.' },
+      { id: 'osat', name: '6. Advanced Packaging', hhi: 2640, share: 'TW (48%), CN (24%), MY/SG (14%)', leaders: 'ASE Group, Amkor, JCET, Micron ATMP, Tata OSAT', bottleneck: 'CoWoS-L interposers, ABF substrates, and hybrid bonding throughput.', indiaRole: 'Fastest-scaling segment in India with Micron, Tata Morigaon, CG Power & Kaynes Semicon.' }
+    ];
+
+    const PUBLICATIONS = [
+      {
+        id: 'REP-2026-01',
+        type: 'REPORT',
+        featured: true,
+        readTime: '14 MIN READ',
+        date: 'NOV 2026',
+        author: 'CHIPWATCH RESEARCH DESK',
+        title: 'India Semiconductor Mission Phase II: From OSAT Assembly to 28nm Sovereign Logic',
+        excerpt: 'An institutional assessment of Gujarat and Assam cleanroom buildouts, ultra-pure chemical corridors, and India’s 20% share of global VLSI design engineers.',
+        body: [
+          'India’s semiconductor strategy has transitioned from policy architecture to physical cleanroom execution. With over $18 billion in committed capital expenditure across Dholera, Sanand, and Morigaon, the initial wave anchors domestic capability in mature logic (28nm–65nm) and high-volume OSAT/ATMP packaging.',
+          'While sub-3nm leading-edge lithography remains concentrated in Taiwan and South Korea (HHI 5,410), mature nodes power over 70% of automotive microcontrollers, power management ICs (PMICs), and defense radar modules—segments where India’s domestic demand is compounding at 16.4% annually.',
+          'Key recommendation for ISM Phase II: Pair wafer fab subsidies with co-located specialty gas, photoresist, and substrate qualification clusters to prevent upstream import bottlenecks.'
+        ]
+      },
+      {
+        id: 'BLOG-2026-02',
+        type: 'BLOG',
+        featured: true,
+        readTime: '8 MIN READ',
+        date: 'NOV 2026',
+        author: 'SILICON PHYSICS & ARCHITECTURE',
+        title: 'Why Four Valence Electrons Built the Modern World: Crystal Lattices to GAA Nanosheets',
+        excerpt: 'How the 1s² 2s² 2p⁶ 3s² 3p² electron configuration of Silicon (Si-14) enables diamond-cubic covalent bonding, controlled doping, and 2nm Gate-All-Around transistors.',
+        body: [
+          'Silicon sits at atomic number 14 with four valence electrons in its outer M-shell (3s² 3p²). In a pure monocrystalline ingot, each silicon atom forms four covalent bonds in a tetrahedral diamond-cubic lattice, creating a stable 1.12 eV indirect bandgap at room temperature.',
+          'By introducing trace Group III (Boron) or Group V (Phosphorus, Arsenic) dopants at parts-per-billion precision, engineers modulate carrier conductivity across billions of microscopic switches on a single 300mm wafer.',
+          'As planar MOSFETs and FinFETs hit quantum tunneling limits below 3nm, Gate-All-Around (GAA) nanosheets wrap the silicon channel completely in high-k metal gate dielectric—preserving electrostatic control into the Angstrom era.'
+        ]
+      },
+      {
+        id: 'REP-2026-03',
+        type: 'REPORT',
+        featured: true,
+        readTime: '18 MIN READ',
+        date: 'OCT 2026',
+        author: 'SUPPLY CHAIN TELEMETRY',
+        title: 'Chokepoints in the Post-Moore Era: High-NA EUV, CoWoS-L & HBM4 Packaging',
+        excerpt: 'Quantitative HHI concentration mapping across EDA software, 0.55 NA lithography optics, and 2.5D silicon interposers.',
+        body: [
+          'Modern AI compute scaling is no longer constrained solely by transistor gate pitch; advanced packaging throughput and memory bandwidth have emerged as primary system-level bottlenecks.',
+          'Our value-chain Herfindahl-Hirschman Index (HHI) telemetry highlights extreme concentration in EUV lithography (HHI 4,180) and sub-7nm foundry capacity (HHI 5,410).',
+          'Hyperscale accelerator roadmaps rely on CoWoS-L organic-silicon hybrid interposers and HBM4 stacks, driving 22% YoY CapEx growth in hybrid copper bonding equipment.'
+        ]
+      },
+      {
+        id: 'BLOG-2026-04',
+        type: 'BLOG',
+        featured: false,
+        readTime: '7 MIN READ',
+        date: 'OCT 2026',
+        author: 'FAB ECONOMICS',
+        title: 'Inside a $15 Billion 300mm Cleanroom: Ultra-Pure Water, Vibration Isolation & Yield',
+        excerpt: 'A systems-level walkthrough of what it takes to keep sub-nanometer lithography accurate inside a Class-1 cleanroom.',
+        body: [
+          'A commercial 300mm semiconductor fab operates continuously, processing tens of thousands of wafers per month through 1,000+ sequential deposition, lithography, etch, and metrology steps.',
+          'Even a single airborne particle measuring 10 nanometers can short a metal interconnect, requiring vertical laminar HEPA/ULPA filtration and millions of gallons of recycled ultra-pure water daily.'
+        ]
+      },
+      {
+        id: 'REPORT-2026-05',
+        type: 'REPORT',
+        featured: false,
+        readTime: '12 MIN READ',
+        date: 'SEP 2026',
+        author: 'INDIA DESIGN ECOSYSTEM',
+        title: 'India’s Fabless & Design-Linked Incentive (DLI) Scorecard: 2026 Cohort Review',
+        excerpt: 'Evaluating domestic RISC-V SoC tape-outs, IP core ownership, and EDA cloud access for Indian semiconductor startups.',
+        body: [
+          'While global semiconductor firms employ over 125,000 VLSI engineers across Bengaluru, Hyderabad, Noida, and Pune, domestic IP ownership remains the highest-leverage frontier for India.',
+          'Under the Design-Linked Incentive (DLI) framework, early-stage teams building telecom, smart-meter, and edge-AI silicon are transitioning from multi-project wafer (MPW) shuttles to commercial volume.'
+        ]
+      },
+      {
+        id: 'BLOG-2026-06',
+        type: 'BLOG',
+        featured: false,
+        readTime: '9 MIN READ',
+        date: 'SEP 2026',
+        author: 'POWER SEMICONDUCTORS',
+        title: 'Silicon Carbide (SiC) & Gallium Nitride (GaN): Compound Semiconductors for EV & Grid',
+        excerpt: 'Why wide-bandgap materials complement traditional silicon in high-voltage traction inverters and fast chargers.',
+        body: [
+          'Wide-bandgap semiconductors such as Silicon Carbide (3.26 eV) and Gallium Nitride (3.4 eV) withstand breakdown electric fields nearly ten times higher than pure silicon.',
+          'For India’s electric mobility and renewable grid infrastructure, domestic compound semiconductor packaging and epitaxy represent high-margin strategic opportunities.'
+        ]
+      }
+    ];
+
+    // Chart instances
+    let trajectoryChart = null;
+    let radarChart = null;
+    let barChart = null;
+    let activeHorizon = '3Y';
+    let activeFeedFilter = 'ALL';
+    let activeTierId = 'foundry';
+    let activePubFilter = 'ALL';
+
+    // 2. NAVIGATION & VIEW CONTROLLER
+    function switchPage(pageId) {
+      ['welcome', 'reports', 'dashboard', 'standings', 'valuechain', 'fabs'].forEach(id => {
+        const section = document.getElementById('page-' + id);
+        if (section) {
+          section.classList.toggle('hidden', id !== pageId);
+        }
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+
+      if (pageId === 'welcome') {
+        renderPublications();
+      } else if (pageId === 'reports') {
+        renderPublications();
+      } else if (pageId === 'dashboard') {
+        renderTrajectoryChart();
+        renderIntelFeed();
+      } else if (pageId === 'standings') {
+        renderStandingsTable();
+        renderComparisonCharts();
+      } else if (pageId === 'valuechain') {
+        renderValueChain();
+      } else if (pageId === 'fabs') {
+        renderFabsTable();
+      }
+    }
+
+    // 2B. PUBLICATIONS (BLOGS & REPORTS) RENDERER & READER
+    function renderPublicationCard(pub) {
+      return `
+        <article onclick="openPublicationReader('${pub.id}')" class="panel-deep p-5 flex flex-col justify-between space-y-4 cursor-pointer group">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="px-2.5 py-0.5 rounded ${pub.type === 'REPORT' ? 'bg-intel text-cloud' : 'bg-steel text-ice'}">${pub.type}</span>
+              <span class="text-silver">${pub.date} • ${pub.readTime}</span>
+            </div>
+            <h3 class="text-base font-bold text-cloud leading-snug group-hover:text-electric transition">
+              ${pub.title}
+            </h3>
+            <p class="text-xs text-silver leading-relaxed">
+              ${pub.excerpt}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-silver/80">${pub.author}</span>
+            <span class="text-ice group-hover:text-electric">READ →</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPublications() {
+      const featuredEl = document.getElementById('welcome-featured-publications');
+      if (featuredEl) {
+        featuredEl.innerHTML = PUBLICATIONS.filter(p => p.featured).map(renderPublicationCard).join('');
+      }
+
+      const archiveEl = document.getElementById('publications-archive-grid');
+      if (archiveEl) {
+        const list = activePubFilter === 'ALL'
+          ? PUBLICATIONS
+          : PUBLICATIONS.filter(p => p.type === activePubFilter);
+        archiveEl.innerHTML = list.map(renderPublicationCard).join('');
+      }
+    }
+
+    function filterPublications(type) {
+      activePubFilter = type;
+      document.querySelectorAll('.pub-filter-btn').forEach(btn => {
+        const active = btn.dataset.pubfilter === type;
+        btn.classList.toggle('bg-intel', active);
+        btn.classList.toggle('text-cloud', active);
+        btn.classList.toggle('bg-deep', !active);
+        btn.classList.toggle('text-silver', !active);
+      });
+      renderPublications();
+    }
+
+    function openPublicationReader(pubId) {
+      const pub = PUBLICATIONS.find(p => p.id === pubId);
+      if (!pub) return;
+      document.getElementById('reader-meta-tag').textContent = `${pub.type} // ${pub.id} • ${pub.date} • ${pub.readTime}`;
+      document.getElementById('reader-body-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="text-xs font-mono text-ice">${pub.author}</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-cloud leading-tight">${pub.title}</h2>
+          <p class="font-serif-italic text-xl text-ice border-l-2 border-electric pl-4">${pub.excerpt}</p>
+          <div class="pt-3 border-t border-white/10 space-y-4 text-sm sm:text-base text-silver leading-relaxed">
+            ${pub.body.map(para => `<p>${para}</p>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('reader-modal-backdrop').classList.remove('hidden');
+    }
+
+    function closePublicationReader() {
+      document.getElementById('reader-modal-backdrop').classList.add('hidden');
+    }
+
+    // 3. DASHBOARD CHARTS & INTEL FEED
+    function renderTrajectoryChart() {
+      const ctx = document.getElementById('marketTrajectoryChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+
+      const horizons = {
+        '1Y': {
+          labels: ['Q1 26', 'Q2 26', 'Q3 26', 'Q4 26E'],
+          rev: [158.2, 166.4, 175.1, 184.8],
+          wfe: [26.8, 28.1, 29.2, 30.5]
+        },
+        '3Y': {
+          labels: ['Q1 24', 'Q3 24', 'Q1 25', 'Q3 25', 'Q1 26', 'Q3 26', 'Q4 26E'],
+          rev: [137.7, 149.9, 154.2, 162.8, 168.4, 175.1, Number(appState.kpis.globalRev / 3.7).toFixed(1)],
+          wfe: [23.4, 25.1, 26.0, 27.4, 28.1, 29.2, Number(appState.kpis.wfeSpend / 3.75).toFixed(1)]
+        },
+        '5Y': {
+          labels: ['2022', '2023', '2024', '2025', '2026E'],
+          rev: [574.1, 526.8, 627.6, 654.0, appState.kpis.globalRev],
+          wfe: [99.5, 91.2, 102.4, 108.1, appState.kpis.wfeSpend]
+        }
+      };
+
+      const selected = horizons[activeHorizon];
+
+      if (trajectoryChart) {
+        trajectoryChart.destroy();
+      }
+
+      trajectoryChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: selected.labels,
+          datasets: [
+            {
+              label: 'Semiconductor Billing ($B)',
+              data: selected.rev,
+              borderColor: '#5798E5',
+              backgroundColor: 'rgba(87, 152, 229, 0.14)',
+              borderWidth: 2.5,
+              pointBackgroundColor: '#EDF2F8',
+              pointBorderColor: '#5798E5',
+              pointRadius: 4,
+              tension: 0.3,
+              fill: true,
+              yAxisID: 'y'
+            },
+            {
+              label: 'WFE CapEx ($B)',
+              data: selected.wfe,
+              borderColor: '#A9C8EA',
+              backgroundColor: 'rgba(53, 105, 168, 0.25)',
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointBackgroundColor: '#3569A8',
+              pointRadius: 3.5,
+              tension: 0.3,
+              fill: false,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: { color: '#C7D2E0', font: { family: 'JetBrains Mono', size: 11 } }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(199, 210, 224, 0.08)' },
+              ticks: { color: '#C7D2E0', font: { family: 'JetBrains Mono', size: 11 } }
+            },
+            y: {
+              position: 'left',
+              grid: { color: 'rgba(199, 210, 224, 0.08)' },
+              ticks: { color: '#A9C8EA', font: { family: 'JetBrains Mono', size: 11 } }
+            },
+            y1: {
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#C7D2E0', font: { family: 'JetBrains Mono', size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function setChartHorizon(horizon) {
+      activeHorizon = horizon;
+      document.querySelectorAll('.horizon-btn').forEach(btn => {
+        const isActive = btn.dataset.horizon === horizon;
+        btn.classList.toggle('bg-intel', isActive);
+        btn.classList.toggle('text-cloud', isActive);
+        btn.classList.toggle('text-silver', !isActive);
+      });
+      renderTrajectoryChart();
+    }
+
+    function filterIntelFeed(cat) {
+      activeFeedFilter = cat;
+      document.querySelectorAll('.feed-btn').forEach(btn => {
+        const isActive = btn.dataset.feed === cat;
+        btn.classList.toggle('bg-intel', isActive);
+        btn.classList.toggle('text-cloud', isActive);
+        btn.classList.toggle('bg-deep', !isActive);
+        btn.classList.toggle('text-silver', !isActive);
+      });
+      renderIntelFeed();
+    }
+
+    function renderIntelFeed() {
+      const container = document.getElementById('intel-feed-container');
+      if (!container) return;
+      const items = activeFeedFilter === 'ALL'
+        ? INTEL_FEED
+        : INTEL_FEED.filter(i => i.category === activeFeedFilter);
+
+      container.innerHTML = items.map(item => `
+        <article class="panel-deep p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono mb-2">
+              <span class="px-2 py-0.5 rounded bg-steel text-ice">${item.tag}</span>
+              <span class="text-silver">${item.date}</span>
+            </div>
+            <h4 class="text-sm font-semibold text-cloud leading-snug">${item.title}</h4>
+            <p class="text-xs text-silver mt-1.5 leading-relaxed">${item.summary}</p>
+          </div>
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-electric">
+            <span>VERIFIED DISPATCH</span>
+            <span>SECTOR // ${item.category}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4. COUNTRY STANDINGS & COMPARISON CHARTS
+    function computeCompositeScore(c) {
+      return Number(((c.fab * 0.25) + (c.equip * 0.20) + (c.design * 0.25) + (c.osat * 0.15) + (c.talent * 0.15)).toFixed(1));
+    }
+
+    function renderStandingsTable() {
+      const tbody = document.getElementById('standings-table-body');
+      if (!tbody) return;
+
+      const sorted = [...appState.countries]
+        .map(c => ({ ...c, composite: computeCompositeScore(c) }))
+        .sort((a, b) => b.composite - a.composite);
+
+      tbody.innerHTML = sorted.map((c, idx) => `
+        <tr class="hover:bg-deep/70 transition ${c.id === 'IN' ? 'bg-steel/25' : ''}">
+          <td class="py-3 px-3">
+            <input type="checkbox" ${c.selected ? 'checked' : ''}
+              onchange="toggleCountrySelection('${c.id}')"
+              class="w-4 h-4 accent-[#3569A8] cursor-pointer" />
+          </td>
+          <td class="py-3 px-3 text-ice font-bold">#${idx + 1}</td>
+          <td class="py-3 px-3 font-sans font-semibold text-cloud">
+            ${c.name}
+            ${c.id === 'IN' ? '<span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-mono rounded bg-intel text-cloud">ISM</span>' : ''}
+          </td>
+          <td class="py-3 px-3 text-right">${c.fab}</td>
+          <td class="py-3 px-3 text-right">${c.equip}</td>
+          <td class="py-3 px-3 text-right">${c.design}</td>
+          <td class="py-3 px-3 text-right">${c.osat}</td>
+          <td class="py-3 px-3 text-right">${c.talent}</td>
+          <td class="py-3 px-3 text-right font-bold text-electric">${c.composite}</td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleCountrySelection(id) {
+      const target = appState.countries.find(c => c.id === id);
+      if (!target) return;
+      const selectedCount = appState.countries.filter(c => c.selected).length;
+      if (target.selected && selectedCount <= 2) return;
+      if (!target.selected && selectedCount >= 4) return;
+      target.selected = !target.selected;
+      renderStandingsTable();
+      renderComparisonCharts();
+    }
+
+    function renderComparisonCharts() {
+      if (typeof Chart === 'undefined') return;
+      const selected = appState.countries.filter(c => c.selected);
+      const labels = ['Fab Capacity', 'Equip & EDA', 'Design IP', 'OSAT / Pkg', 'VLSI Talent'];
+
+      const radarCtx = document.getElementById('countryRadarChart');
+      const barCtx = document.getElementById('countryBarChart');
+      if (!radarCtx || !barCtx) return;
+
+      if (radarChart) radarChart.destroy();
+      if (barChart) barChart.destroy();
+
+      radarChart = new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+          labels,
+          datasets: selected.map((c, idx) => ({
+            label: c.name,
+            data: [c.fab, c.equip, c.design, c.osat, c.talent],
+            borderColor: c.color,
+            backgroundColor: idx === 0 ? 'rgba(87, 152, 229, 0.16)' : 'rgba(53, 105, 168, 0.12)',
+            borderWidth: 2,
+            pointBackgroundColor: c.color
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              grid: { color: 'rgba(199, 210, 224, 0.14)' },
+              angleLines: { color: 'rgba(199, 210, 224, 0.14)' },
+              pointLabels: { color: '#EDF2F8', font: { family: 'JetBrains Mono', size: 11 } },
+              ticks: { display: false }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: '#C7D2E0', font: { family: 'JetBrains Mono', size: 11 } } }
+          }
+        }
+      });
+
+      barChart = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: selected.map(c => ({
+            label: c.name,
+            data: [c.fab, c.equip, c.design, c.osat, c.talent],
+            backgroundColor: c.color,
+            borderRadius: 4
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#C7D2E0', font: { family: 'JetBrains Mono', size: 11 } }
+            },
+            y: {
+              min: 0,
+              max: 100,
+              grid: { color: 'rgba(199, 210, 224, 0.1)' },
+              ticks: { color: '#C7D2E0', font: { family: 'JetBrains Mono', size: 11 } }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: '#C7D2E0', font: { family: 'JetBrains Mono', size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // 5. VALUE CHAIN EXPLORER
+    function renderValueChain() {
+      const tabsEl = document.getElementById('value-chain-tiers');
+      const detailEl = document.getElementById('value-chain-detail');
+      if (!tabsEl || !detailEl) return;
+
+      tabsEl.innerHTML = VALUE_CHAIN_TIERS.map(t => {
+        const active = t.id === activeTierId;
+        return `
+          <button onclick="selectValueTier('${t.id}')"
+            class="p-3 rounded-lg border text-left font-mono text-xs transition cursor-pointer ${
+              active
+                ? 'bg-intel border-electric text-cloud font-semibold'
+                : 'bg-deep border-white/10 text-silver hover:border-electric/40 hover:text-cloud'
+            }">
+            <div>${t.name}</div>
+            <div class="text-[11px] mt-1 ${active ? 'text-ice' : 'text-silver/70'}">HHI: ${t.hhi}</div>
+          </button>
+        `;
+      }).join('');
+
+      const tier = VALUE_CHAIN_TIERS.find(t => t.id === activeTierId) || VALUE_CHAIN_TIERS[0];
+      detailEl.innerHTML = `
+        <div class="space-y-2">
+          <div class="text-xs font-mono text-ice uppercase">Tier Concentration Index</div>
+          <div class="text-3xl font-bold font-mono text-cloud">HHI ${tier.hhi.toLocaleString()}</div>
+          <p class="text-xs text-silver">Geographic Dominance: <strong class="text-cloud">${tier.share}</strong></p>
+          <p class="text-xs text-silver">Primary Vendors: <strong class="text-ice">${tier.leaders}</strong></p>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-mono text-electric uppercase">Structural Chokepoint</div>
+          <p class="text-sm text-cloud leading-relaxed">${tier.bottleneck}</p>
+        </div>
+        <div class="panel-steel p-4 space-y-1.5">
+          <div class="text-xs font-mono text-ice font-semibold uppercase">India Ecosystem Position</div>
+          <p class="text-xs text-cloud leading-relaxed">${tier.indiaRole}</p>
+        </div>
+      `;
+    }
+
+    function selectValueTier(id) {
+      activeTierId = id;
+      renderValueChain();
+    }
+
+    // 6. GLOBAL FAB MONITOR & DRAWER
+    function renderFabsTable() {
+      const tbody = document.getElementById('fabs-table-body');
+      if (!tbody) return;
+
+      const query = (document.getElementById('fab-search-input')?.value || '').toLowerCase();
+      const region = document.getElementById('fab-region-filter')?.value || 'ALL';
+
+      const filtered = appState.fabs.filter(f => {
+        const matchesRegion = region === 'ALL' || f.region === region;
+        const matchesQuery = !query ||
+          f.operator.toLowerCase().includes(query) ||
+          f.location.toLowerCase().includes(query) ||
+          f.node.toLowerCase().includes(query) ||
+          f.id.toLowerCase().includes(query);
+        return matchesRegion && matchesQuery;
+      });
+
+      tbody.innerHTML = filtered.map(f => `
+        <tr onclick="openFabDrawer('${f.id}')" class="hover:bg-deep cursor-pointer transition ${f.region === 'India' ? 'bg-steel/20' : ''}">
+          <td class="py-3 px-3 text-ice font-semibold">${f.id}</td>
+          <td class="py-3 px-3 font-sans font-semibold text-cloud">${f.operator}</td>
+          <td class="py-3 px-3 text-silver">${f.location}</td>
+          <td class="py-3 px-3 text-cloud">${f.node}</td>
+          <td class="py-3 px-3 text-right text-electric">${Number(f.wspm).toLocaleString()}</td>
+          <td class="py-3 px-3 text-right text-cloud">$${f.capex.toFixed(2)}B</td>
+          <td class="py-3 px-3">
+            <span class="px-2 py-0.5 rounded text-[11px] bg-midnight border border-electric/40 text-ice">${f.status}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openFabDrawer(fabId) {
+      const fab = appState.fabs.find(f => f.id === fabId);
+      if (!fab) return;
+      const drawer = document.getElementById('fab-drawer-backdrop');
+      const content = document.getElementById('fab-drawer-content');
+      content.innerHTML = `
+        <div class="space-y-4 font-mono">
+          <div class="border-b border-white/10 pb-3">
+            <span class="text-xs text-electric">${fab.id} // ${fab.region.toUpperCase()}</span>
+            <h3 class="text-lg font-sans font-bold text-cloud mt-1">${fab.operator}</h3>
+            <p class="text-xs text-silver">${fab.location}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="panel-deep p-3">
+              <div class="text-silver">PROCESS / ROLE</div>
+              <div class="text-cloud font-semibold mt-1">${fab.node}</div>
+            </div>
+            <div class="panel-deep p-3">
+              <div class="text-silver">WAFER CAPACITY</div>
+              <div class="text-ice font-semibold mt-1">${Number(fab.wspm).toLocaleString()} WSPM</div>
+            </div>
+            <div class="panel-deep p-3">
+              <div class="text-silver">TOTAL CAPEX</div>
+              <div class="text-cloud font-semibold mt-1">$${fab.capex.toFixed(2)} Billion</div>
+            </div>
+            <div class="panel-deep p-3">
+              <div class="text-silver">OPERATIONAL STATE</div>
+              <div class="text-electric font-semibold mt-1">${fab.status}</div>
+            </div>
+          </div>
+          <div class="panel-steel p-4 text-xs font-sans space-y-1.5">
+            <div class="font-mono text-ice font-semibold">INTELLIGENCE ASSESSMENT</div>
+            <p class="text-cloud leading-relaxed">${fab.notes}</p>
+          </div>
+        </div>
+      `;
+      drawer.classList.remove('hidden');
+    }
+
+    function closeFabDrawer() {
+      document.getElementById('fab-drawer-backdrop').classList.add('hidden');
+    }
+
+    // 7. PASSCODE-PROTECTED ADMIN EDITING TERMINAL
+    const AdminTerminal = {
+      ACCESS_CODE: 'CW2026',
+      isAuthenticated: false,
+
+      open() {
+        document.getElementById('admin-modal-backdrop').classList.remove('hidden');
+        document.getElementById('admin-passcode-error').classList.add('hidden');
+        if (this.isAuthenticated) {
+          this.showConsole();
+        } else {
+          document.getElementById('admin-lock-screen').classList.remove('hidden');
+          document.getElementById('admin-console-screen').classList.add('hidden');
+          document.getElementById('admin-console-footer').classList.add('hidden');
+          const input = document.getElementById('admin-passcode-input');
+          input.value = '';
+          setTimeout(() => input.focus(), 50);
+        }
+      },
+
+      close() {
+        document.getElementById('admin-modal-backdrop').classList.add('hidden');
+      },
+
+      verifyPasscode(event) {
+        event.preventDefault();
+        const entered = (document.getElementById('admin-passcode-input').value || '').trim().toUpperCase();
+        if (entered === this.ACCESS_CODE) {
+          this.isAuthenticated = true;
+          const label = document.getElementById('admin-btn-label');
+          if (label) label.textContent = 'ADMIN ACTIVE ↗';
+          this.showConsole();
+        } else {
+          document.getElementById('admin-passcode-error').classList.remove('hidden');
+        }
+      },
+
+      lock() {
+        this.isAuthenticated = false;
+        const label = document.getElementById('admin-btn-label');
+        if (label) label.textContent = 'ADMIN TERMINAL ↗';
+        this.open();
+      },
+
+      showConsole() {
+        document.getElementById('admin-lock-screen').classList.add('hidden');
+        document.getElementById('admin-console-screen').classList.remove('hidden');
+        document.getElementById('admin-console-footer').classList.remove('hidden');
+        this.populateForms();
+      },
+
+      switchTab(tab) {
+        ['kpis', 'countries', 'fabs'].forEach(t => {
+          document.getElementById('admin-panel-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+          const active = btn.dataset.admintab === tab;
+          btn.classList.toggle('bg-intel', active);
+          btn.classList.toggle('text-cloud', active);
+          btn.classList.toggle('bg-deep', !active);
+          btn.classList.toggle('text-silver', !active);
+        });
+      },
+
+      populateForms() {
+        // Populate KPIs
+        document.getElementById('edit-kpi-globalRev').value = appState.kpis.globalRev;
+        document.getElementById('edit-kpi-indiaMkt').value = appState.kpis.indiaMkt;
+        document.getElementById('edit-kpi-wfeSpend').value = appState.kpis.wfeSpend;
+        document.getElementById('edit-kpi-sub7Share').value = appState.kpis.sub7Share;
+
+        // Populate Countries
+        document.getElementById('admin-countries-tbody').innerHTML = appState.countries.map(c => `
+          <tr>
+            <td class="py-2 px-2 text-cloud font-semibold">${c.name}</td>
+            <td class="py-2 px-1"><input id="c-${c.id}-fab" type="number" min="0" max="100" value="${c.fab}" class="admin-input w-16 text-right" /></td>
+            <td class="py-2 px-1"><input id="c-${c.id}-equip" type="number" min="0" max="100" value="${c.equip}" class="admin-input w-16 text-right" /></td>
+            <td class="py-2 px-1"><input id="c-${c.id}-design" type="number" min="0" max="100" value="${c.design}" class="admin-input w-16 text-right" /></td>
+            <td class="py-2 px-1"><input id="c-${c.id}-osat" type="number" min="0" max="100" value="${c.osat}" class="admin-input w-16 text-right" /></td>
+            <td class="py-2 px-1"><input id="c-${c.id}-talent" type="number" min="0" max="100" value="${c.talent}" class="admin-input w-16 text-right" /></td>
+          </tr>
+        `).join('');
+
+        // Populate Fabs
+        document.getElementById('admin-fabs-tbody').innerHTML = appState.fabs.map(f => `
+          <tr>
+            <td class="py-2 px-2 text-cloud">${f.operator}</td>
+            <td class="py-2 px-2 text-silver">${f.node}</td>
+            <td class="py-2 px-2"><input id="f-${f.id}-wspm" type="number" step="1000" value="${f.wspm}" class="admin-input w-28 text-right" /></td>
+            <td class="py-2 px-2"><input id="f-${f.id}-status" type="text" value="${f.status}" class="admin-input w-36" /></td>
+          </tr>
+        `).join('');
+      },
+
+      saveAndPublish() {
+        // Save KPIs
+        appState.kpis.globalRev = parseFloat(document.getElementById('edit-kpi-globalRev').value) || appState.kpis.globalRev;
+        appState.kpis.indiaMkt = parseFloat(document.getElementById('edit-kpi-indiaMkt').value) || appState.kpis.indiaMkt;
+        appState.kpis.wfeSpend = parseFloat(document.getElementById('edit-kpi-wfeSpend').value) || appState.kpis.wfeSpend;
+        appState.kpis.sub7Share = parseFloat(document.getElementById('edit-kpi-sub7Share').value) || appState.kpis.sub7Share;
+
+        document.getElementById('kpi-global-rev').textContent = appState.kpis.globalRev.toFixed(1);
+        document.getElementById('kpi-india-mkt').textContent = appState.kpis.indiaMkt.toFixed(1);
+        document.getElementById('kpi-wfe-spend').textContent = appState.kpis.wfeSpend.toFixed(1);
+        document.getElementById('kpi-sub7-share').textContent = appState.kpis.sub7Share.toFixed(1);
+
+        // Save Countries
+        appState.countries.forEach(c => {
+          ['fab', 'equip', 'design', 'osat', 'talent'].forEach(field => {
+            const val = Number(document.getElementById(`c-${c.id}-${field}`).value);
+            if (!isNaN(val)) c[field] = Math.max(0, Math.min(100, val));
+          });
+        });
+
+        // Save Fabs
+        appState.fabs.forEach(f => {
+          const wspm = Number(document.getElementById(`f-${f.id}-wspm`).value);
+          const status = document.getElementById(`f-${f.id}-status`).value.trim();
+          if (!isNaN(wspm)) f.wspm = Math.max(0, wspm);
+          if (status) f.status = status;
+        });
+
+        // Re-render live charts and tables
+        renderTrajectoryChart();
+        renderStandingsTable();
+        renderComparisonCharts();
+        renderFabsTable();
+        this.close();
+      },
+
+      resetAll() {
+        appState = JSON.parse(JSON.stringify(BASELINE_STATE));
+        document.getElementById('kpi-global-rev').textContent = appState.kpis.globalRev.toFixed(1);
+        document.getElementById('kpi-india-mkt').textContent = appState.kpis.indiaMkt.toFixed(1);
+        document.getElementById('kpi-wfe-spend').textContent = appState.kpis.wfeSpend.toFixed(1);
+        document.getElementById('kpi-sub7-share').textContent = appState.kpis.sub7Share.toFixed(1);
+        this.populateForms();
+        renderTrajectoryChart();
+        renderStandingsTable();
+        renderComparisonCharts();
+        renderFabsTable();
+      }
+    };
+
+    // 8. EXPORT BRIEFING SNAPSHOT & UTC TELEMETRY CLOCK
+    function exportTerminalBrief() {
+      const payload = {
+        platform: 'CHIPWATCH — India Semiconductor Intelligence',
+        exportedAt: new Date().toISOString(),
+        telemetry: appState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'chipwatch-intelligence-brief.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function updateClock() {
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        const now = new Date();
+        clockEl.textContent = 'UTC ' + now.toISOString().substring(11, 19);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateClock();
+      setInterval(updateClock, 1000);
+      renderPublications();
+      renderTrajectoryChart();
+      renderIntelFeed();
+      renderStandingsTable();
+      renderValueChain();
+      renderFabsTable();
+    });
+  </script>
+</body>
+</html>
